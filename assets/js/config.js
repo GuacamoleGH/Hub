@@ -136,6 +136,18 @@ window.HUB_CONFIG = {
       tags: ["share", "archivos", "transferencia", "wetransfer", "ficheros", "subidas", "compartir"],
       featured: true,
     },
+    {
+      id: "family-tree-generator",
+      title: "Family Tree Generator",
+      category: "public",
+      description: "Generador de árboles genealógicos (repositorio en GitHub).",
+      url: "https://github.com/GuacamoleGH/Family-Tree-Generator",
+      displayUrl: "github.com/GuacamoleGH/Family-Tree-Generator",
+      icon: "github",
+      accessType: "public",
+      tags: ["github", "family-tree", "arbol", "genealogico", "generador", "guacamolegh"],
+      featured: false,
+    },
 
     // -------------------------------------------------------------
     // SERVICIOS PRIVADOS (Red Privada / DNS local guacamolegh.es)
