@@ -5,3 +5,5 @@ README.md
 .vscode
 .idea
 *.log
+.qa
+capturas

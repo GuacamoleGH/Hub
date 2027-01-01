@@ -1,150 +1,37 @@
-# 🥑 Guacamole Hub
+# GuacamoleGH Hub
 
-Panel de inicio y dashboard de acceso centralizado para aplicaciones y servicios. Diseñado con una interfaz moderna, oscura y elegante, de alto rendimiento y 100% estática.
+Directorio estático de aplicaciones públicas y privadas. La rejilla usa una columna en móvil, dos desde 640 px y tres desde 1024 px. El tema inicial es oscuro y el navegador recuerda la elección del usuario.
 
-![Versión](https://img.shields.io/badge/versión-1.2.0-10b981?style=flat-square)
-![Licencia](https://img.shields.io/badge/licencia-MIT-06b6d4?style=flat-square)
+## Configuración
 
----
+Edita [assets/js/config.js](assets/js/config.js). Las listas `public` y `private` determinan el grupo y el orden de las tarjetas. Cada entrada contiene el nombre (`title`), la descripción breve (`description`), la dirección completa (`url`) y el nombre del archivo en [assets/logos](assets/logos/) (`logo`).
 
-## ✨ Características Principales
+La sección privada muestra sus enlaces a todos los visitantes. El acceso a los servicios se restringe en la red o en cada aplicación.
 
-- **Diseño Dashboard Premium:** Estética oscura por defecto inspirada en dashboards modernos de alta gama (con paleta de obsidian y pizarra), además de selector de modo claro persistente.
-- **Doble Modo de Vista (Cuadrícula / Lista):** Selector interactivo y persistente para alternar entre vista de tarjetas visuales o filas compactas (atajo tecla `V`).
-- **Buscador en Tiempo Real:** Filtra instantáneamente por nombre de servicio, descripción, etiquetas o URLs.
-- **Categorización Visual Clara:**
-  - 🌐 **Aplicaciones Públicas:** Accesibles bajo el dominio `guacamolegh.es`.
-  - 🔒 **Servicios Privados:** Protegidos y accesibles dentro de la red privada.
-- **Categoría por Defecto Inteligente:** Acceso inmediato a la pestaña de aplicaciones públicas (`defaultCategory: 'public'`).
-- **Zero Dependencias Externas:** Iconos vectoriales SVG limpios e integrados (sin fuentes ni CDNs externos como FontAwesome o Google Fonts). Funciona perfectamente en entornos aislados o sin conexión a internet.
-- **Accesibilidad & UX:** Totalmente navegable por teclado, estados de foco visibles y atajos integrados (`/` o `Ctrl + K` para buscar, `Esc` para limpiar, `T` para alternar tema y `?` para ver atajos).
-- **Reloj y Fecha en Vivo:** Barra superior con indicador en tiempo real y tipografía monoespaciada para administración de sistemas.
-- **Configuración Centralizada:** Todas las aplicaciones, URLs y categorías se configuran en un único archivo (`assets/js/config.js`).
-- **Arquitectura Ultraligera:** Aplicación puramente estática, sin dependencias pesadas y optimizada para máxima velocidad.
+## Ejecución
 
----
+Abre [index.html](index.html) directamente o sirve la carpeta con un servidor HTTP local. El sitio funciona sin instalar paquetes ni compilar el frontend.
 
-## 📁 Estructura del Proyecto
+Para desplegar con la configuración del repositorio, ejecuta desde esta carpeta:
 
-```text
-Hub/
-├── assets/
-│   ├── css/
-│   │   └── style.css            # Hoja de estilos moderna, responsive y con temas (Dark/Light)
-│   ├── js/
-│   │   ├── config.js            # Configuración central de servicios, categorías y opciones
-│   │   ├── icons.js             # Diccionario de iconos SVG vectoriales autónomos
-│   │   └── app.js               # Lógica del dashboard: buscador, reloj, atajos y renderizado
-│   └── favicon.svg              # Favicon SVG vectorial optimizado
-├── index.html                   # Documento HTML principal
-└── README.md                    # Documentación completa del proyecto
+```sh
+docker compose up -d --build
 ```
 
----
+El servicio escucha en [localhost:8080](http://localhost:8080/). La comprobación de salud usa [`/health`](http://localhost:8080/health). Compose monta `assets/js/config.js` en modo de solo lectura. Puedes modificar los datos en el host y recargar la página. Si cambias el HTML, los estilos, las imágenes o el resto del JavaScript, vuelve a construir la imagen.
 
-## 🛠️ Servicios Preconfigurados
+## Recursos locales
 
-### 1. Aplicaciones Públicas (`guacamolegh.es`)
-| Servicio | Subdominio | Descripción |
-| :--- | :--- | :--- |
-| **Atlas** | `https://atlas.guacamolegh.es` | Aplicación web personal |
-| **Gestión del coche** | `https://coche.guacamolegh.es` | Mantenimiento, repostajes y gastos con LubeLogger |
-| **Games** | `https://games.guacamolegh.es` | Catálogo de juegos arcade clásicos para navegador |
-| **Flags** | `https://flags.guacamolegh.es` | Quiz web interactivo bilingüe de banderas de los 196 países oficiales del mundo para el ecosistema GuacamoleGH |
-| **MeTube** | `https://metube.guacamolegh.es` | Interfaz web de descarga de vídeos vía yt-dlp |
-| **Share** | `https://share.guacamolegh.es` | Plataforma segura para transferir y compartir archivos con subidas fragmentadas |
+La cabecera usa la marca de GuacamoleGH de Landing. Las aplicaciones propias usan copias optimizadas de sus logos. Los iconos de terceros proceden de los proyectos originales:
 
-### 2. Servicios Privados (Red Local / `guacamolegh.es`)
-| Servicio | Dominio Privado | Descripción |
-| :--- | :--- | :--- |
-| **Uptime Kuma** | `https://uptime.guacamolegh.es` | Monitorización de estado y latencia |
-| **Beszel** | `https://beszel.guacamolegh.es` | Monitorización ligera de CPU, RAM, disco y red |
-| **Stirling PDF** | `https://stirling.guacamolegh.es` | Herramientas integrales para manipulación de PDFs |
+- [LubeLogger](https://github.com/hargata/lubelog/blob/main/wwwroot/defaults/lubelogger_logo_small.png)
+- [MeTube](https://github.com/alexta69/metube/blob/954c4a21e74d8691a643498ac7ce4fdfa09a6ce8/ui/src/assets/icons/apple-touch-icon.png)
+- [Uptime Kuma](https://github.com/louislam/uptime-kuma/blob/f890e8941de7c53c782f225b5ed4012b097bd699/public/icon-192x192.png)
+- [Beszel](https://github.com/henrygd/beszel/blob/53cedefe2a58fa75c79c97155a6103a0b5e5f172/internal/site/public/static/icon.svg)
+- [Stirling PDF](https://github.com/Stirling-Tools/Stirling-PDF/blob/cfbd89dd476bbfb0a71b24ef4f3408724725b4fa/frontend/src/editor/core/assets/brand/modern-logo/logo192.png)
 
----
+La fuente [Inter](https://fontsource.org/fonts/inter) se sirve desde el propio Hub con su [licencia OFL](assets/fonts/OFL.txt).
 
-## ⚙️ Configuración y Personalización
+## Licencia
 
-El archivo [`assets/js/config.js`](assets/js/config.js) contiene toda la información de las aplicaciones.
-
-En el Hub, cada tarjeta apunta directamente a su subdominio:
-
-```javascript
-{
-  id: "uptime-kuma",
-  title: "Uptime Kuma",
-  category: "private",
-  description: "Monitorización en tiempo real del estado, latencia y disponibilidad de servicios.",
-  url: "https://uptime.guacamolegh.es",
-  displayUrl: "uptime.guacamolegh.es",
-  icon: "activity",
-  accessType: "private",
-  tags: ["uptime", "kuma", "monitor", "ping", "estado", "alertas"],
-  featured: false
-}
-```
-
-### Cómo añadir un nuevo servicio
-Simplemente añade un objeto al array `services` en [`assets/js/config.js`](assets/js/config.js):
-
-```javascript
-{
-  id: "jellyfin",
-  title: "Jellyfin",
-  category: "private", // "public" | "private"
-  description: "Plataforma multimedia para streaming de películas, series y música.",
-  url: "https://jellyfin.guacamolegh.es",
-  displayUrl: "jellyfin.guacamolegh.es",
-  icon: "tv", // Nombre del icono definido en icons.js
-  accessType: "private",
-  tags: ["media", "streaming", "peliculas", "jellyfin"],
-  featured: false
-}
-```
-
----
-
-## 💻 Ejecución en Entorno Local
-
-Como es una aplicación puramente estática (HTML, CSS y JS estándar), no requiere instalación de dependencias ni compilación (`npm build`).
-
-### Opción 1: Abrir directamente
-Abre el archivo `index.html` en tu navegador.
-
-### Opción 2: Con Python
-```bash
-python -m http.server
-```
-
-### Opción 3: Con Node / npx
-```bash
-npx serve .
-```
-
----
-
-## 🔄 Actualización desde GitHub (`git pull`)
-
-Para obtener los últimos cambios:
-
-```bash
-git pull origin main
-```
-
----
-
-## ⌨️ Atajos de Teclado Disponibles
-
-| Atajo | Acción |
-| :--- | :--- |
-| `/` o `Ctrl + K` | Enfocar la barra de búsqueda inmediatamente |
-| `Esc` | Limpiar la búsqueda activa / Cerrar ventanas modales |
-| `T` | Alternar entre tema Oscuro y Claro |
-| `V` | Alternar entre vista en Cuadrícula y Lista |
-| `?` | Abrir la ventana de ayuda con los atajos |
-
----
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Siéntete libre de modificarlo y adaptarlo a tu propio uso.
+El código del proyecto se distribuye bajo licencia MIT.
