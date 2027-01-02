@@ -12,7 +12,7 @@ RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copiar archivos estáticos de la aplicación
-COPY index.html /usr/share/nginx/html/
+COPY index.html logo.png /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 
 # Asegurar permisos de lectura para el usuario estándar de Nginx

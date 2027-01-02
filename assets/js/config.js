@@ -41,7 +41,7 @@ window.HUB_CONFIG = {
       title: 'Family Tree Generator',
       description: 'Crea árboles genealógicos',
       url: 'https://raices.guacamolegh.es',
-      logo: 'family-tree.png',
+      logo: 'raices.png',
     },
   ],
   private: [

@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://hub.guacamolegh.es/">
-    <img src="assets/logos/guacamolegh.png" width="96" height="96" alt="GuacamoleGH">
+    <img src="logo.png" width="96" height="96" alt="GuacamoleGH Hub">
   </a>
   <h1>GuacamoleGH Hub</h1>
   <p><strong>Acceso directo a las aplicaciones públicas y privadas de GuacamoleGH.</strong></p>
@@ -33,7 +33,7 @@ Elige una tarjeta para abrir la aplicación en una pestaña nueva. El Hub se ada
 | <img src="assets/logos/flags.png" width="22" align="middle" alt=""> &nbsp; **Flags** | Adivinar a qué país pertenece cada bandera. |
 | <img src="assets/logos/metube.png" width="22" align="middle" alt=""> &nbsp; **MeTube** | Descargar vídeos y listas de reproducción. |
 | <img src="assets/logos/share.png" width="22" align="middle" alt=""> &nbsp; **Share** | Compartir archivos mediante un enlace. |
-| <img src="assets/logos/family-tree.png" width="22" align="middle" alt=""> &nbsp; **Family Tree Generator** | Crear y explorar tu árbol genealógico. |
+| <img src="assets/logos/raices.png" width="22" align="middle" alt=""> &nbsp; **Family Tree Generator** | Crear y explorar tu árbol genealógico. |
 
 ## 🔒 Aplicaciones privadas
 
