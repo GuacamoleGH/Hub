@@ -198,12 +198,7 @@ p {
   border-radius: var(--radius-md);
 }
 
-/* El logo de Atlas tiene la letra blanca. El de Games incluye margen transparente. */
-[data-theme="light"] img[src$="/atlas.png"] {
-  background: #181d26;
-  padding: 4px;
-}
-
+/* El logo de Games incluye margen transparente. */
 .service-card img[src$="/games.png"] {
   scale: 1.3;
 }
