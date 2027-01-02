@@ -5,7 +5,7 @@ window.HUB_CONFIG = {
       title: 'Atlas',
       description: 'Cine, series y videojuegos',
       url: 'https://atlas.guacamolegh.es',
-      logo: 'atlas.png',
+      logo: 'atlas.png?v=2',
     },
     {
       title: 'Gestión del coche',
